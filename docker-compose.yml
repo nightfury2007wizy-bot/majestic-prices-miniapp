@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: majestic
+      POSTGRES_PASSWORD: majestic
+      POSTGRES_DB: majestic
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U majestic -d majestic"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://majestic:majestic@db:5432/majestic
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      ADMIN_TOKENS: ${ADMIN_TOKENS:-dev-admin-token}
+      AUTO_SEED: ${AUTO_SEED:-true}
+      INITDATA_MAX_AGE_SECONDS: ${INITDATA_MAX_AGE_SECONDS:-86400}
+    ports:
+      - "8000:8000"
+
+  bot:
+    build:
+      context: ./bot
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      WEBAPP_URL: ${WEBAPP_URL:-}
+      BOT_USERNAME: ${BOT_USERNAME:-}
+      API_BASE_URL: http://backend:8000
+
+  scraper:
+    build:
+      context: ./scraper
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      API_BASE_URL: http://backend:8000
+      ADMIN_TOKEN: ${ADMIN_TOKENS:-dev-admin-token}
+      SCRAPER_CRON: ${SCRAPER_CRON:-0 */6 * * *}
+      SCRAPER_SOURCES: ${SCRAPER_SOURCES:-stub}
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+        VITE_DEFAULT_LOCALE: ${VITE_DEFAULT_LOCALE:-ru}
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:

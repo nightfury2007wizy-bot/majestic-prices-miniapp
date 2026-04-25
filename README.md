@@ -183,24 +183,31 @@ Majestic RP does not publish an official price API, so **every** concrete
 assumption this repo makes about Majestic RP data is listed here so a
 maintainer can correct them:
 
-- **Server list** — the demo seed uses `Server #1 … Server #4` with the
-  familiar `Сервер #N` naming. Real server count and labels should be taken
-  from the official site. Edit `backend/app/seed.py:SEED_SERVERS`.
+- **Server list** — the demo seed uses the eight servers currently listed on
+  the monitoring bar of https://fletcher-wiki.com/ (Orlando, Portland,
+  Phoenix, Denver, Seattle, Detroit, San Francisco, Los Angeles). See
+  `backend/app/seed.py:SEED_SERVERS`.
 - **Shop catalogue** — the 9 categories in
   `backend/app/seed.py:SHOP_BLUEPRINT` cover the publicly-discussed in-game
   vendors; extend / rename as confirmed.
 - **Item prices** — the numbers in `backend/app/seed.py:BASE_PRICES` are
   *plausible-but-fictional*; they exist so the app is immediately demoable.
   **Do not present them as real prices.**
-- **Scraping sources** — `scraper/scraper/sources/` currently ships with only
-  a `stub` source that returns zero rows. Real sources should be added as
-  separate modules, with the upstream URL and any ToS / rate-limit notes
-  documented at the top of the file. See the commented skeleton in
-  `scraper/scraper/sources/stub.py`.
+- **Scraping sources** — `scraper/scraper/sources/` currently ships two
+  registered sources: a `stub` returning zero rows, and a `fletcher_wiki`
+  source that is intentionally a stub because the wiki does not publish
+  per-shop prices (see `scraper/scraper/sources/fletcher_wiki.py` for the
+  full investigation notes and a playbook for scraping the catalogue via
+  Playwright if a maintainer wants items + server data, not prices).
+- **Real price source** — not shipped. Majestic RP doesn't publish prices
+  publicly; the app is designed so admins / trusted volunteers push prices
+  via `POST /admin/prices` (Bearer token) either by hand or from whatever
+  private source they have. Alternatively the frontend can grow an admin
+  panel that calls the same endpoint.
 
 Contributions that replace the seed data with actual Majestic RP prices are
-welcome — no secret data sources are required, the schema is designed to be
-populated manually via `POST /admin/prices` if no scraper is available.
+welcome — the schema is designed to be populated manually via
+`POST /admin/prices` whenever no automatic scraper is available.
 
 ## Tests
 

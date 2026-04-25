@@ -51,13 +51,17 @@ class SeedPrice:
     currency: str = "cash"
 
 
-# NOTE: Server names mirror the public pattern "Server #N" used by Majestic RP.
-# Replace / extend these as the maintainer confirms the real list.
+# Server list observed on https://fletcher-wiki.com/ (top monitoring bar).
+# Tags are the public numeric indices used on the server-picker UI.
 SEED_SERVERS: list[SeedServer] = [
-    SeedServer("srv1", "Server #1", "Сервер #1", "01", 1),
-    SeedServer("srv2", "Server #2", "Сервер #2", "02", 2),
-    SeedServer("srv3", "Server #3", "Сервер #3", "03", 3),
-    SeedServer("srv4", "Server #4", "Сервер #4", "04", 4),
+    SeedServer("orlando",       "Orlando",       "Orlando",       "01", 1),
+    SeedServer("portland",      "Portland",      "Portland",      "02", 2),
+    SeedServer("phoenix",       "Phoenix",       "Phoenix",       "03", 3),
+    SeedServer("denver",        "Denver",        "Denver",        "04", 4),
+    SeedServer("seattle",       "Seattle",       "Seattle",       "05", 5),
+    SeedServer("detroit",       "Detroit",       "Detroit",       "06", 6),
+    SeedServer("san_francisco", "San Francisco", "San Francisco", "07", 7),
+    SeedServer("los_angeles",   "Los Angeles",   "Los Angeles",   "08", 8),
 ]
 
 SHOP_BLUEPRINT: list[tuple[str, str, str, str]] = [
@@ -151,12 +155,18 @@ ITEM_TO_SHOP: dict[str, str] = {
     "bait": "fishing",
 }
 
-# Per-server multiplier so prices differ across servers.
+# Per-server multiplier so prices differ across servers. The numbers are
+# intentionally fictional — fletcher-wiki.com does not publish per-shop prices,
+# so the demo just shows plausible variance until a real price source is wired.
 SERVER_MULTIPLIERS: dict[str, Decimal] = {
-    "srv1": Decimal("1.00"),
-    "srv2": Decimal("1.05"),
-    "srv3": Decimal("0.95"),
-    "srv4": Decimal("1.10"),
+    "orlando":       Decimal("1.00"),
+    "portland":      Decimal("1.05"),
+    "phoenix":       Decimal("0.95"),
+    "denver":        Decimal("1.10"),
+    "seattle":       Decimal("0.98"),
+    "detroit":       Decimal("1.08"),
+    "san_francisco": Decimal("1.12"),
+    "los_angeles":   Decimal("0.92"),
 }
 
 

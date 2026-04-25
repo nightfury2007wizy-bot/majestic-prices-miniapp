@@ -1,0 +1,42 @@
+# Node
+node_modules/
+dist/
+.vite/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+.env.local
+.env.*.local
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Build / logs
+*.log
+coverage/
+htmlcov/
+.coverage
+dist-ssr/
+
+# Docker
+.docker-data/
+pgdata/
+
+# Local secrets
+secrets.*
+*.pem
